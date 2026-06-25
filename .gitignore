@@ -1,0 +1,11 @@
+node_modules
+dist
+dist-ssr
+*.local
+.vite
+.DS_Store
+desktop.ini
+*.log
+coverage
+tsconfig.app.tsbuildinfo
+tsconfig.node.tsbuildinfo

@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------ *
+ * Design tokens — "warm coal" dark theme (default) + light theme.
+ * Values are R G B channels so Tailwind's `<alpha-value>` works.
+ * Accent: #E85420. Source: ERA2 Foundations.
+ * ------------------------------------------------------------------ */
+:root,
+.dark {
+  /* Exact ERA2 Foundations tokens (dark = canon). */
+  --bg: 14 11 10; /* era/bg     #0E0B0A */
+  --surface: 20 17 16; /* era/bg-1   #141110 (card) */
+  --surface-2: 26 21 20; /* era/bg-2   #1A1514 */
+  --surface-3: 42 34 30; /* era/bg-3   #2A221E */
+  --border: 45 36 32; /* era/line   #2D2420 */
+  --text: 247 238 232; /* era/fg     #F7EEE8 */
+  --text-muted: 200 190 182; /* era/fg-dim  #C8BEB6 */
+  --text-faint: 140 127 120; /* era/fg-mute #8C7F78 */
+  --accent: 232 84 32; /* era/accent      #E85420 */
+  --accent-hover: 255 122 61; /* era/accent-2    #FF7A3D */
+  --accent-soft: 58 26 10; /* era/accent-soft #3A1A0A */
+  --accent-hi: 255 178 122; /* era/accent-hi   #FFB27A */
+  --success: 63 185 80; /* #3FB950 (no green token in palette → kept) */
+  --danger: 255 95 87; /* destructive  #FF5F57 */
+  --neutral: 140 127 120; /* #8C7F78 */
+
+  color-scheme: dark;
+}
+
+.light {
+  --bg: 247 244 240;
+  --surface: 255 255 255;
+  --surface-2: 241 237 232;
+  --surface-3: 230 224 217;
+  --border: 224 217 209;
+  --text: 30 26 23;
+  --text-muted: 110 102 95;
+  --text-faint: 150 142 134;
+  --accent: 232 84 32;
+  --accent-hover: 214 70 22;
+  --success: 26 137 23;
+  --danger: 207 34 46;
+  --neutral: 130 122 115;
+
+  color-scheme: light;
+}
+
+* {
+  border-color: rgb(var(--border));
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: rgb(var(--bg));
+  color: rgb(var(--text));
+  font-family: 'Geist', 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Thin, theme-aware scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--surface-3)) transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background-color: rgb(var(--surface-3));
+  border-radius: 9999px;
+}
+
+/* Hide scrollbar for horizontal chip rails on mobile */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
